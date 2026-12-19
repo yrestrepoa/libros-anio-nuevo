@@ -1,8 +1,8 @@
 export const D = {
   es: {
     brand: 'Año nuevo, libro nuevo',
-    'home.h1': 'Tu próximo año, lleno de libros.',
-    'home.lead': 'Pide a tu gente que te recomiende un libro, en secreto. Se abre a medianoche.', 'home.start': 'Empezar', 'home.back': 'Atrás',
+    'home.h1': '{year}: más páginas, menos pantalla.',
+    'home.lead': 'Un año nuevo con más conocimiento. Pide a tu gente que te recomiende un libro, en secreto, y ábrelo a medianoche lejos del teléfono.', 'home.start': 'Empezar', 'home.back': 'Atrás',
     'home.name': 'Tu nombre', 'home.when': '¿Cuándo la abres?', 'home.create': 'Crear mi estantería', 'home.mine': 'Tus estanterías',
     'when.christmas': 'Nochebuena', 'when.christmas.s': 'Medianoche del 24',
     'when.newyear': 'Fin de año', 'when.newyear.s': 'Medianoche del 31',
@@ -41,8 +41,8 @@ export const D = {
   },
   en: {
     brand: 'New year, new book',
-    'home.h1': 'Your next year, full of books.',
-    'home.lead': 'Ask your people to recommend you a book, in secret. It opens at midnight.', 'home.start': 'Start', 'home.back': 'Back',
+    'home.h1': '{year}: more pages, less screen.',
+    'home.lead': 'A new year with more knowledge. Ask your people to recommend you a book, in secret, and open it at midnight, away from your phone.', 'home.start': 'Start', 'home.back': 'Back',
     'home.name': 'Your name', 'home.when': 'When do you open it?', 'home.create': 'Create my shelf', 'home.mine': 'Your shelves',
     'when.christmas': 'Christmas Eve', 'when.christmas.s': 'Midnight of the 24th',
     'when.newyear': 'New Year’s Eve', 'when.newyear.s': 'Midnight of the 31st',
@@ -94,8 +94,10 @@ export function t(key, vars = {}) {
 }
 export const hasKey = (k) => k in D[current];
 export function applyStatic() {
-  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n, { year: nextYear() });
   document.title = t('brand');
   $('langBtn').textContent = current === 'es' ? 'EN' : 'ES';
 }
 const $ = (id) => document.getElementById(id);
+
+function nextYear() { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); }
