@@ -19,6 +19,10 @@ export const D = {
     'o.share': 'Comparte tu enlace', 'o.copy': 'Copiar', 'o.copied': '¡Copiado!', 'o.del': 'Borrar esta estantería',
     'o.qr': 'Para regalar en persona: imprime este código y pégalo en una tarjeta.',
     'o.confirm': '¿Borrar esta estantería y todos sus libros?',
+    'b.h': 'Avísale por WhatsApp', 'b.wa': 'Compartir por WhatsApp', 'b.dl': 'Descargar gafete', 'b.note': 'El gafete no dice cuál libro es: la sorpresa se mantiene.',
+    'b.l1': '{name} te añadió', 'b.l2': 'un libro nuevo', 'b.l3': 'a tu estantería de {year}', 'b.l4': 'Nuevos conocimientos para {year}', 'b.for': 'Para {owner}', 'b.open': 'Se abre el {date}',
+    'b.msg': '📚 ¡Te acabo de añadir un libro a tu estantería de {year}! Es sorpresa: lo verás el {date}. Mira aquí: {url}',
+    'o.wa': 'Enviar por WhatsApp', 'o.wamsg': '📚 Estoy armando mi estantería de {year}. ¿Me recomiendas un libro en secreto? Déjalo aquí: {url}',
     'faq.q': '¿Qué se guarda y quién ve qué?',
     'faq.a': 'Solo texto, sin fotos ni cuentas. Hasta que se abre, ni siquiera tú ves los libros: solo cuántos hay y quién los dejó. La estantería se borra sola 90 días después de abrirse.',
     'ctx.title': 'La estantería de {owner}', 'ctx.sealed': 'Se abre el {date}', 'ctx.tz': 'en tu zona horaria',
@@ -59,6 +63,10 @@ export const D = {
     'o.share': 'Share your link', 'o.copy': 'Copy', 'o.copied': 'Copied!', 'o.del': 'Delete this shelf',
     'o.qr': 'To give in person: print this code and stick it on a card.',
     'o.confirm': 'Delete this shelf and all its books?',
+    'b.h': 'Let them know on WhatsApp', 'b.wa': 'Share on WhatsApp', 'b.dl': 'Download badge', 'b.note': 'The badge doesn’t say which book it is: the surprise stays.',
+    'b.l1': '{name} added', 'b.l2': 'a new book', 'b.l3': 'to your {year} bookshelf', 'b.l4': 'New knowledge for {year}', 'b.for': 'For {owner}', 'b.open': 'Opens {date}',
+    'b.msg': '📚 I just added a book to your {year} bookshelf! It’s a surprise: you’ll see it on {date}. Look here: {url}',
+    'o.wa': 'Send on WhatsApp', 'o.wamsg': '📚 I’m building my {year} bookshelf. Will you recommend a book, in secret? Leave it here: {url}',
     'faq.q': 'What is stored and who sees what?',
     'faq.a': 'Text only: no photos, no accounts. Until it opens, not even you see the books, only how many and who left them. The shelf deletes itself 90 days after opening.',
     'ctx.title': '{owner}’s bookshelf', 'ctx.sealed': 'Opens {date}', 'ctx.tz': 'in your time zone',
@@ -90,8 +98,9 @@ export function initLang() {
 export function setLang(l) { current = l; document.documentElement.lang = l; try { localStorage.setItem('lang', l); } catch {} }
 export function t(key, vars = {}) {
   const s = D[current][key] ?? D.es[key] ?? key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? (k === 'year' ? nextYear() : ''));
 }
+export const nextYear = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
 export const hasKey = (k) => k in D[current];
 export function applyStatic() {
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n, { year: nextYear() });
@@ -100,4 +109,3 @@ export function applyStatic() {
 }
 const $ = (id) => document.getElementById(id);
 
-function nextYear() { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); }

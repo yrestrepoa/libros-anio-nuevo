@@ -1,4 +1,4 @@
-import { D, t, hasKey, initLang, setLang, getLang, applyStatic } from './i18n.js';
+import { t, hasKey, initLang, setLang, getLang, applyStatic } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -7,7 +7,7 @@ const store = {
 };
 const LANGS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'other'];
 const GENRES = ['fiction', 'nonfiction', 'poetry', 'kids', 'comics', 'science', 'history', 'biography', 'other'];
-const PALETTE = ['#a3262a', '#1f6f54', '#c9953c', '#2f4b7c', '#7b3f61', '#d2691e', '#3d5a40', '#8b2e2e', '#4a3b6b', '#b5651d'];
+const PALETTE = [['#1a7548', '#fff'], ['#d4573b', '#fff'], ['#e3a53b', '#2b2417'], ['#2f5d62', '#fff'], ['#b5557a', '#fff'], ['#f0a58d', '#2b2417'], ['#12452f', '#fff']];
 const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
 
 async function api(path, { method = 'GET', body, token } = {}) {
@@ -44,7 +44,7 @@ function buildShelf(items, onPick) {
       b.style.height = 120 + (h % 70) + 'px';
       b.style.width = 34 + ((h >> 3) % 22) + 'px';
       b.style.setProperty('--i', String(i++));
-      if (!it.sealed) b.style.background = PALETTE[h % PALETTE.length];
+      if (!it.sealed) { const [bg, fg] = PALETTE[h % PALETTE.length]; b.style.background = bg; b.style.color = fg; }
       const s = document.createElement('span'); s.className = 'st' + (it.sealed ? ' q' : '');
       s.textContent = it.sealed ? '?' : it.title;
       b.append(s);
@@ -147,7 +147,7 @@ function showSealed() {
   lastWidth = $('shelfEl').clientWidth; buildShelf(sealed, () => {});
   $('shelfNote').hidden = !state.count;
   $('shelfNote').textContent = state.count ? t('ctx.who', { n: state.count, names: state.contributors.join(', ') }) : '';
-  $('bookForm').hidden = owner;
+  $('bookForm').hidden = owner; $('badgeBox').hidden = true;
   $('ownerBox').hidden = !owner;
   if (owner) {
     const url = location.origin + '/e/' + state.code;
@@ -197,6 +197,61 @@ function gate(justOpened = false) {
     $('giftBtn').onclick = () => { $('giftBtn').classList.add('opened'); confetti(); store.set(flag, true); setTimeout(showOpen, 900); };
   } else { if (justOpened) confetti(); $('shelfNote').hidden = true; showOpen(); }
 }
+
+
+/* ---------- Gafete para WhatsApp ---------- */
+const shortDate = (ms) => new Intl.DateTimeFormat(getLang(), { day: 'numeric', month: 'long' }).format(ms);
+function wrapLines(ctx, text, max) {
+  const out = []; let line = '';
+  for (const w of text.split(' ')) { const test = line ? line + ' ' + w : w; if (ctx.measureText(test).width > max && line) { out.push(line); line = w; } else line = test; }
+  if (line) out.push(line); return out;
+}
+async function drawBadge(cv, { from, owner, openAt, url }) {
+  await Promise.all(['72px "Young Serif"', '600 40px Figtree', '400 36px Figtree'].map((f) => document.fonts.load(f).catch(() => {})));
+  const c = cv.getContext('2d'), W = 1080, H = 1350, G = '#1a7548', P = '#f9e4dc', R = '#d4573b';
+  c.fillStyle = P; c.fillRect(0, 0, W, H);
+  c.fillStyle = R; c.fillRect(470, 0, 140, 190);                       // cinta
+  c.fillStyle = G; c.beginPath(); c.roundRect(90, 150, 900, 1120, 56); c.fill();
+  c.fillStyle = P; c.beginPath(); c.roundRect(440, 178, 200, 34, 17); c.fill();  // ranura
+  const spark = (x, y, s) => { c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x + s * .13, y - s * .13, x + s, y); c.quadraticCurveTo(x + s * .13, y + s * .13, x, y + s); c.quadraticCurveTo(x - s * .13, y + s * .13, x - s, y); c.quadraticCurveTo(x - s * .13, y - s * .13, x, y - s); c.fill(); };
+  c.fillStyle = P; spark(190, 330, 34); spark(890, 300, 26); spark(850, 520, 38); spark(220, 560, 22);
+  // regalo-libro
+  c.fillStyle = P; c.beginPath(); c.roundRect(340, 310, 400, 220, 10); c.fill();
+  c.fillStyle = G; c.fillRect(520, 310, 40, 220); c.fillRect(340, 392, 400, 36);
+  c.strokeStyle = P; c.lineWidth = 12; c.lineCap = 'round';
+  for (const s of [-1, 1]) { c.beginPath(); c.moveTo(540, 310); c.bezierCurveTo(540 + s * 30, 240, 540 + s * 110, 260, 540 + s * 50, 310); c.stroke(); }
+  c.fillStyle = P; c.textAlign = 'center';
+  c.font = '600 40px Figtree'; c.fillText(t('b.for', { owner }).toUpperCase(), W / 2, 610);
+  c.font = '72px "Young Serif"';
+  let y = 700;
+  for (const l of wrapLines(c, t('b.l1', { name: from }), 760)) { c.fillText(l, W / 2, y); y += 84; }
+  c.fillText(t('b.l2'), W / 2, y); y += 84;
+  c.font = '600 42px Figtree'; c.fillText(t('b.l3'), W / 2, y + 10);
+  c.fillStyle = R; c.beginPath(); c.roundRect(190, y + 56, 700, 84, 42); c.fill();
+  c.fillStyle = '#fff'; c.font = '600 36px Figtree'; c.fillText(t('b.l4'), W / 2, y + 110);
+  // pie: fecha + QR
+  c.fillStyle = P; c.textAlign = 'left'; c.font = '600 34px Figtree'; c.fillText(t('b.open', { date: shortDate(openAt) }), 150, 1170);
+  if (typeof qrcode === 'function') {
+    const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(), cell = Math.floor(160 / n), size = cell * n, bx = 940 - size, by = 1225 - size;
+    c.fillStyle = P; c.beginPath(); c.roundRect(bx - 14, by - 14, size + 28, size + 28, 16); c.fill();
+    c.fillStyle = G; for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++) if (q.isDark(yy, xx)) c.fillRect(bx + xx * cell, by + yy * cell, cell, cell);
+  }
+}
+async function showBadge(info) {
+  state.badge = info; $('badgeBox').hidden = false;
+  await drawBadge($('badgeCv'), info);
+}
+const badgeBlob = () => new Promise((r) => $('badgeCv').toBlob(r, 'image/png'));
+function saveBlob(blob, name) { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+$('dlBadge').addEventListener('click', async () => saveBlob(await badgeBlob(), 'libro-nuevo.png'));
+$('waBtn').addEventListener('click', async () => {
+  const b = state.badge; if (!b) return;
+  const msg = t('b.msg', { date: shortDate(b.openAt), url: b.url });
+  const blob = await badgeBlob(), file = new File([blob], 'libro-nuevo.png', { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], text: msg }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  saveBlob(blob, 'libro-nuevo.png'); window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+$('waOwner').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(t('o.wamsg', { url: $('shareUrl').value })), '_blank', 'noopener'));
 
 /* ---------- Rutas ---------- */
 async function loadShelf(code) {
@@ -254,6 +309,7 @@ $('bookForm').addEventListener('submit', async (ev) => {
     for (const id of ['bTitle', 'bAuthor', 'bReason']) $(id).value = ''; $('bGift').checked = false;
     $('thanks').textContent = t('thanks', { owner: state.owner }); $('thanks').hidden = false;
     const j = await api('/shelves/' + state.code); state.count = j.count; state.contributors = j.contributors;
+    showBadge({ from: name, owner: state.owner, openAt: state.openAt, url: location.origin + '/e/' + state.code });
     lastWidth = $('shelfEl').clientWidth; buildShelf(Array.from({ length: j.count }, (_, i) => ({ id: i, title: '', author: '', sealed: true })), () => {});
     $('shelfNote').hidden = false; $('shelfNote').textContent = t('ctx.who', { n: j.count, names: j.contributors.join(', ') });
   } catch (e) { show($('bookErr'), errMsg(e)); }

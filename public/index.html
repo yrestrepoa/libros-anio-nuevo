@@ -12,29 +12,45 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span> <span data-i18n="brand">Año nuevo, libro nuevo</span></a>
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0-15Q2-2 15 0Q2 2 0 15Q-2 2-15 0Q-2-2 0-15Z"/></svg> <span data-i18n="brand">Año nuevo, libro nuevo</span></a>
     <button id="langBtn" class="lang" type="button" aria-label="Español / English">EN</button>
   </header>
 
   <main>
     <!-- INICIO -->
     <section id="home">
-      <svg class="tree" viewBox="0 0 320 320" role="img" aria-label="Árbol de Navidad con libros de regalo">
-        <polygon class="star" points="160,6 166,22 183,22 169,32 175,48 160,38 145,48 151,32 137,22 154,22" fill="#d9a441"/>
-        <polygon points="160,30 108,112 212,112" fill="#1d5b44"/>
-        <polygon points="160,68 82,172 238,172" fill="#226a4f"/>
-        <polygon points="160,118 58,246 262,246" fill="#277a5a"/>
-        <rect x="146" y="246" width="28" height="42" fill="#7a4a28"/>
-        <path d="M122 96 Q160 112 198 96 M98 150 Q160 172 222 150 M76 214 Q160 244 244 214" fill="none" stroke="#e6c070" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
-        <circle class="orb o1" cx="140" cy="84" r="5" fill="#b3302f"/><circle class="orb o2" cx="182" cy="128" r="5" fill="#d9a441"/>
-        <circle class="orb o3" cx="122" cy="156" r="6" fill="#b3302f"/><circle class="orb o1" cx="196" cy="188" r="6" fill="#d9a441"/>
-        <circle class="orb o2" cx="100" cy="218" r="6" fill="#d9a441"/><circle class="orb o3" cx="160" cy="208" r="6" fill="#b3302f"/><circle class="orb o1" cx="224" cy="232" r="5" fill="#b3302f"/>
-        <ellipse cx="160" cy="302" rx="150" ry="7" fill="#17372b" opacity=".08"/>
-        <rect x="46" y="288" width="92" height="14" rx="2" fill="#b3302f"/><rect x="54" y="274" width="80" height="14" rx="2" fill="#2f4b7c"/><rect x="50" y="260" width="84" height="14" rx="2" fill="#d9a441"/>
-        <rect x="46" y="281" width="92" height="2" fill="#f6f1e7" opacity=".6"/><rect x="90" y="260" width="4" height="42" fill="#f6f1e7" opacity=".7"/>
-        <rect x="194" y="250" width="16" height="52" rx="2" fill="#7b3f61"/><rect x="212" y="258" width="14" height="44" rx="2" fill="#3d7a5a"/><rect x="228" y="246" width="18" height="56" rx="2" fill="#c9602a"/>
-        <rect x="248" y="262" width="14" height="40" rx="2" fill="#2f4b7c" transform="rotate(14 255 302)"/>
-        <rect x="198" y="262" width="8" height="2" fill="#f6f1e7" opacity=".7"/><rect x="232" y="258" width="10" height="2" fill="#f6f1e7" opacity=".7"/>
+      <svg class="scene-art" viewBox="0 0 640 310" role="img" aria-label="Árboles de Navidad con libros de regalo">
+        <defs>
+          <clipPath id="tc"><polygon points="320,22 372,90 348,90 392,150 362,150 414,212 386,212 430,266 210,266 254,212 226,212 278,150 248,150 292,90 268,90"/></clipPath>
+          <path id="sp" d="M0-15Q2-2 15 0Q2 2 0 15Q-2 2-15 0Q-2-2 0-15Z"/>
+          <g id="snow"><path d="M0-12V12M-10.4-6L10.4 6M-10.4 6L10.4-6" class="gl"/><circle r="2.5" class="g"/></g>
+        </defs>
+        <!-- árbol rayado central -->
+        <polygon class="g" points="320,22 372,90 348,90 392,150 362,150 414,212 386,212 430,266 210,266 254,212 226,212 278,150 248,150 292,90 268,90"/>
+        <path class="kl" clip-path="url(#tc)" d="M190 300L430 60M190 272L430 32M190 244L430 4M190 216L400-24M190 328L460 58M220 330L490 60M250 330L520 60"/>
+        <rect class="g" x="306" y="266" width="28" height="26"/>
+        <polygon class="g star" points="320,0 325,11 337,12 328,20 331,32 320,26 309,32 312,20 303,12 315,11"/>
+        <!-- árbol de líneas -->
+        <polygon class="gl" points="118,46 46,236 190,236"/>
+        <path class="gl" d="M96 104H140M80 150H156M62 196H174"/>
+        <polygon class="gl" points="118,22 122,32 133,33 125,40 127,50 118,45 109,50 111,40 103,33 114,32"/>
+        <!-- árbol sólido -->
+        <polygon class="g" points="520,84 552,132 538,132 566,176 548,176 584,232 456,232 492,176 474,176 502,132 488,132"/>
+        <rect class="g" x="510" y="232" width="20" height="18"/>
+        <!-- regalos y libros -->
+        <rect class="g" x="222" y="244" width="58" height="48" rx="2"/>
+        <path class="kl" d="M251 244V292M222 266H280"/><path class="kl" d="M251 244C240 228 232 240 251 244C270 228 262 240 251 244"/>
+        <rect class="gl" x="352" y="254" width="48" height="38" rx="2"/><path class="gl" d="M376 254V292M352 273H400"/><path class="gl" d="M376 254C366 240 358 250 376 254C394 240 386 250 376 254"/>
+        <rect class="g" x="62" y="276" width="104" height="16" rx="2"/><rect class="gl" x="72" y="260" width="86" height="16" rx="2"/><rect class="g" x="66" y="244" width="94" height="16" rx="2"/>
+        <path class="kl" d="M78 276V292M148 276V292M80 244V260M146 244V260"/>
+        <rect class="g" x="536" y="246" width="15" height="46" rx="2"/><rect class="gl" x="554" y="256" width="13" height="36" rx="2"/><rect class="g" x="570" y="240" width="17" height="52" rx="2"/>
+        <rect class="g" x="591" y="262" width="14" height="30" rx="2" transform="rotate(14 598 292)"/>
+        <path class="kl" d="M536 262H551M570 256H587"/>
+        <path class="g" d="M16 292H624V296H16Z"/>
+        <!-- destellos -->
+        <use href="#sp" class="g" transform="translate(250 60) scale(1.1)"/><use href="#sp" class="g" transform="translate(412 46)"/>
+        <use href="#sp" class="g" transform="translate(600 120) scale(1.3)"/><use href="#sp" class="g" transform="translate(30 120) scale(.9)"/>
+        <use href="#snow" transform="translate(452 112)"/><use href="#snow" transform="translate(206 150) scale(.8)"/><use href="#snow" transform="translate(610 40) scale(.8)"/>
       </svg>
       <div class="hero">
         <h1 data-i18n="home.h1">2027: más páginas, menos pantalla.</h1>
@@ -103,6 +119,12 @@
         <button class="btn" type="submit" data-i18n="f.send">Dejar en la estantería</button>
         <p id="thanks" class="ok" role="status" hidden></p>
       </form>
+      <div id="badgeBox" class="card" hidden>
+        <h2 data-i18n="b.h">Avísale por WhatsApp</h2>
+        <canvas id="badgeCv" width="1080" height="1350" aria-label="Gafete"></canvas>
+        <div class="inline"><button id="waBtn" class="btn" type="button" data-i18n="b.wa">Compartir por WhatsApp</button><button id="dlBadge" class="btn ghost" type="button" data-i18n="b.dl">Descargar gafete</button></div>
+        <p class="small" data-i18n="b.note">El gafete no dice cuál libro es: la sorpresa se mantiene.</p>
+      </div>
 
       <div id="shelfScene" class="scene" hidden>
         <div id="shelfEl" class="shelf3d" aria-label="Estantería"></div>
@@ -120,6 +142,7 @@
       <div id="ownerBox" class="card" hidden>
         <h2 data-i18n="o.share">Comparte tu enlace</h2>
         <div class="copyrow"><input id="shareUrl" readonly aria-label="Link"><button id="copyBtn" class="btn" type="button" data-i18n="o.copy">Copiar</button></div>
+        <button id="waOwner" class="btn ghost" type="button" data-i18n="o.wa">Enviar por WhatsApp</button>
         <p class="small" data-i18n="o.qr">Para regalar en persona: imprime este código y pégalo en una tarjeta.</p>
         <div id="qr" class="qr"></div>
         <p id="who" class="small"></p>
