@@ -1,39 +1,30 @@
-# Cápsula de Año Nuevo
+# Año nuevo, libro nuevo · New year, new book
 
-Cápsula del tiempo navideña. Creas tu cápsula, compartes el enlace y tus amigos te dejan mensajes sellados que **nadie puede leer hasta la medianoche del 1 de enero**: el servidor no entrega el texto antes de esa fecha.
+Tu gente te recomienda libros en secreto y tu estantería se abre a medianoche del 24, el 31 o en Reyes. Menos pantalla, más conocimiento. Español e inglés.
 
 ## Cómo funciona
-- **Backend:** Node 22 + Express, base de datos SQLite (`node:sqlite`, sin dependencias nativas).
-- **Frontend:** HTML, CSS y JS sin build (`public/`). Tipografías: Montserrat y Mountains of Christmas.
-- **Seguridad:** sellado en servidor, token de dueño (se guarda solo el hash), límites de uso por IP, validación de entradas, CSP estricta, sin imágenes ni archivos subidos (solo texto).
+1. Creas tu estantería (nombre + fecha de apertura) y compartes el enlace.
+2. Cada persona deja un libro: título, autor, idioma, tipo y por qué. Opcionalmente crea un gafete para avisarte por WhatsApp (no revela el libro).
+3. A medianoche (zona horaria de quien la creó) se abre: estantería 3D, "Elígeme uno" y lista descargable.
 
-## Correrlo
+## Seguridad y privacidad
+- Solo texto: sin imágenes, sin cuentas, sin subir archivos.
+- Sellado en el servidor: antes de abrir, la API no devuelve títulos ni motivos, ni siquiera a la dueña.
+- Token de dueña (se guarda su hash SHA-256), límites de tasa, validación de entradas, CSP estricta (`script-src 'self'`), render con `textContent`.
+- Las estanterías se borran solas `RETENTION_DAYS` (90) días después de abrirse.
+
+## Desarrollo
 ```bash
 npm install
-npm start        # http://localhost:3000
-npm test         # 9 pruebas de la API
+npm start          # http://localhost:3000
+npm test
 ```
+Requiere Node 22+ (usa `node:sqlite`). Variables en `.env.example`.
+
+## Despliegue
+La base de datos es un archivo SQLite: necesita **disco persistente** (Railway/Render con volumen en `/data`, o el `Dockerfile` incluido). En Vercel el disco es temporal: solo sirve para demos.
 
 ## API
-| Método | Ruta | Qué hace |
-|---|---|---|
-| POST | `/api/capsules` | Crea cápsula `{owner, openAt}`. Devuelve `code` y `ownerToken` (se muestra una sola vez). |
-| GET | `/api/capsules/:code` | Estado. Sellada: solo conteo y nombres. Abierta: incluye mensajes. |
-| POST | `/api/capsules/:code/messages` | Deja un mensaje `{name, text, question?, color?}`. 409 si ya se abrió. |
-| DELETE | `/api/capsules/:code` | Elimina la cápsula (cabecera `x-owner-token`). |
-| DELETE | `/api/capsules/:code/messages/:id` | Quita un mensaje, solo después de abrir (dueño). |
+`POST /api/shelves` · `GET /api/shelves/:code` · `POST /api/shelves/:code/books` · `DELETE /api/shelves/:code` · `DELETE /api/shelves/:code/books/:id` (solo la dueña, tras abrir).
 
-## Variables de entorno
-Ver `.env.example`. `DB_FILE` debe apuntar a un **disco persistente**; si el disco se borra, se pierden los mensajes.
-
-## Despliegue con Docker
-```bash
-docker build -t capsula .
-docker run -p 3000:3000 -v capsula-data:/data capsula
-```
-En una plataforma (Railway, Render de pago, Fly.io…): usa el Dockerfile, monta un volumen en `/data` y deja `TRUST_PROXY=1`.
-
-## Pendiente / ideas
-- Una sola instancia: SQLite no se comparte entre varias réplicas.
-- Copias de seguridad del archivo `.db`.
-- Dominio propio (el `.app` exige HTTPS; las plataformas lo dan automático).
+Tipografías: Young Serif y Figtree (SIL OFL), autoalojadas. QR: qrcode-generator (MIT).
