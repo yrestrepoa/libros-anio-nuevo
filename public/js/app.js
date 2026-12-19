@@ -231,6 +231,8 @@ function renderHome() {
   $('mineList').replaceChildren(...list.map((s) => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = '/e/' + s.code; a.textContent = `${s.owner} · ${fmtDate(s.openAt)}`; li.append(a); return li; }));
 }
 
+$('nameForm').addEventListener('submit', (ev) => { ev.preventDefault(); $('nameForm').hidden = true; $('createForm').hidden = false; $('createForm').querySelector('input:checked')?.focus(); });
+$('backBtn').addEventListener('click', () => { $('createForm').hidden = true; $('nameForm').hidden = false; $('ownerName').focus(); });
 $('createForm').addEventListener('submit', async (ev) => {
   ev.preventDefault(); show($('createErr'), '');
   const owner = $('ownerName').value.trim();

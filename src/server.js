@@ -11,7 +11,7 @@ purge();
 const timer = setInterval(purge, 3_600_000);
 timer.unref();
 
-const server = app.listen(port, () => console.log(`Mi Estantería en http://localhost:${port}`));
+const server = app.listen(port, () => console.log(`Año nuevo, libro nuevo en http://localhost:${port}`));
 const bye = () => server.close(() => { db.close(); process.exit(0); });
 process.on('SIGTERM', bye);
 process.on('SIGINT', bye);

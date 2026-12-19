@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi Estantería</title>
+  <title>Año nuevo, libro nuevo</title>
   <meta name="description" content="Tu gente te recomienda libros en secreto. La estantería se abre el 24, el 31 o en Reyes.">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/styles.css">
@@ -12,20 +12,39 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span> <span data-i18n="brand">Mi Estantería</span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span> <span data-i18n="brand">Año nuevo, libro nuevo</span></a>
     <button id="langBtn" class="lang" type="button" aria-label="Español / English">EN</button>
   </header>
 
   <main>
     <!-- INICIO -->
     <section id="home">
+      <svg class="tree" viewBox="0 0 320 320" role="img" aria-label="Árbol de Navidad con libros de regalo">
+        <polygon class="star" points="160,6 166,22 183,22 169,32 175,48 160,38 145,48 151,32 137,22 154,22" fill="#d9a441"/>
+        <polygon points="160,30 108,112 212,112" fill="#1d5b44"/>
+        <polygon points="160,68 82,172 238,172" fill="#226a4f"/>
+        <polygon points="160,118 58,246 262,246" fill="#277a5a"/>
+        <rect x="146" y="246" width="28" height="42" fill="#7a4a28"/>
+        <path d="M122 96 Q160 112 198 96 M98 150 Q160 172 222 150 M76 214 Q160 244 244 214" fill="none" stroke="#e6c070" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle class="orb o1" cx="140" cy="84" r="5" fill="#b3302f"/><circle class="orb o2" cx="182" cy="128" r="5" fill="#d9a441"/>
+        <circle class="orb o3" cx="122" cy="156" r="6" fill="#b3302f"/><circle class="orb o1" cx="196" cy="188" r="6" fill="#d9a441"/>
+        <circle class="orb o2" cx="100" cy="218" r="6" fill="#d9a441"/><circle class="orb o3" cx="160" cy="208" r="6" fill="#b3302f"/><circle class="orb o1" cx="224" cy="232" r="5" fill="#b3302f"/>
+        <ellipse cx="160" cy="302" rx="150" ry="7" fill="#17372b" opacity=".08"/>
+        <rect x="46" y="288" width="92" height="14" rx="2" fill="#b3302f"/><rect x="54" y="274" width="80" height="14" rx="2" fill="#2f4b7c"/><rect x="50" y="260" width="84" height="14" rx="2" fill="#d9a441"/>
+        <rect x="46" y="281" width="92" height="2" fill="#f6f1e7" opacity=".6"/><rect x="90" y="260" width="4" height="42" fill="#f6f1e7" opacity=".7"/>
+        <rect x="194" y="250" width="16" height="52" rx="2" fill="#7b3f61"/><rect x="212" y="258" width="14" height="44" rx="2" fill="#3d7a5a"/><rect x="228" y="246" width="18" height="56" rx="2" fill="#c9602a"/>
+        <rect x="248" y="262" width="14" height="40" rx="2" fill="#2f4b7c" transform="rotate(14 255 302)"/>
+        <rect x="198" y="262" width="8" height="2" fill="#f6f1e7" opacity=".7"/><rect x="232" y="258" width="10" height="2" fill="#f6f1e7" opacity=".7"/>
+      </svg>
       <div class="hero">
         <h1 data-i18n="home.h1">Tu próximo año, lleno de libros.</h1>
-        <p class="lead" data-i18n="home.lead">Pide a tu gente que te recomiende un libro, en secreto. Tu estantería se abre a medianoche, y el resto del año es para leer.</p>
+        <p class="lead" data-i18n="home.lead">Pide a tu gente que te recomiende un libro, en secreto. Se abre a medianoche.</p>
       </div>
-      <form id="createForm" class="card" autocomplete="off">
+      <form id="nameForm" class="mini" autocomplete="off">
         <label for="ownerName" data-i18n="home.name">Tu nombre</label>
-        <input id="ownerName" maxlength="40" required>
+        <div class="inline"><input id="ownerName" maxlength="40" required><button class="btn" type="submit" data-i18n="home.start">Empezar</button></div>
+      </form>
+      <form id="createForm" class="mini" hidden autocomplete="off">
         <fieldset>
           <legend data-i18n="home.when">¿Cuándo la abres?</legend>
           <label class="opt"><input type="radio" name="when" value="christmas"><span><b data-i18n="when.christmas">Nochebuena</b><small data-i18n="when.christmas.s">Medianoche del 24</small></span></label>
@@ -33,12 +52,12 @@
           <label class="opt"><input type="radio" name="when" value="kings"><span><b data-i18n="when.kings">Reyes Magos</b><small data-i18n="when.kings.s">Medianoche del 5, amanece el 6</small></span></label>
         </fieldset>
         <p id="createErr" class="err" role="alert" hidden></p>
-        <button class="btn" type="submit" data-i18n="home.create">Crear mi estantería</button>
+        <div class="inline"><button class="btn" type="submit" data-i18n="home.create">Crear mi estantería</button><button id="backBtn" class="link" type="button" data-i18n="home.back">Atrás</button></div>
       </form>
       <ol class="steps">
-        <li data-i18n="home.s1">Creas tu estantería y compartes el enlace.</li>
-        <li data-i18n="home.s2">Tu gente deja un libro en secreto: título, autor, idioma y por qué.</li>
-        <li data-i18n="home.s3">A medianoche se abre. Ves la estantería llena y eliges qué leer, con la pantalla apagada.</li>
+        <li data-i18n="home.s1">Comparte tu enlace.</li>
+        <li data-i18n="home.s2">Tu gente deja un libro en secreto.</li>
+        <li data-i18n="home.s3">A medianoche lo abres y apagas la pantalla.</li>
       </ol>
       <section id="mine" hidden>
         <h2 data-i18n="home.mine">Tus estanterías</h2>
