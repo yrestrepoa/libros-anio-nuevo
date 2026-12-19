@@ -1,136 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cápsula de Año Nuevo</title>
-<meta name="description" content="Crea tu cápsula del tiempo navideña. Tus amigos te dejan mensajes sellados y se abren juntos a medianoche de Año Nuevo.">
-<meta property="og:title" content="Cápsula de Año Nuevo">
-<meta property="og:description" content="Déjame un mensaje sellado: lo leeré cuando empiece el año.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#123b2c">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Estantería</title>
+  <meta name="description" content="Tu gente te recomienda libros en secreto. La estantería se abre el 24, el 31 o en Reyes.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/vendor/qrcode.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-<div class="snow" aria-hidden="true"></div>
-<div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none"></svg></div>
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span> <span data-i18n="brand">Mi Estantería</span></a>
+    <button id="langBtn" class="lang" type="button" aria-label="Español / English">EN</button>
+  </header>
 
-<main>
-<section id="home" class="hero" hidden>
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker">Navidad · Año Nuevo</p>
-      <h1 class="display">Tu 2026, contado por tus amigos</h1>
-      <p class="lead">Crea tu cápsula del tiempo y comparte el enlace. Tus amigos te dejan mensajes sellados que nadie puede leer hasta la medianoche del 31.</p>
-
-      <form id="createForm" class="panel" novalidate>
-        <h2 class="h3">Crear mi cápsula</h2>
-        <label for="ownerName">Tu nombre</label>
-        <input id="ownerName" maxlength="40" placeholder="Ej. Laura" required autocomplete="given-name">
+  <main>
+    <!-- INICIO -->
+    <section id="home">
+      <div class="hero">
+        <h1 data-i18n="home.h1">Tu próximo año, lleno de libros.</h1>
+        <p class="lead" data-i18n="home.lead">Pide a tu gente que te recomiende un libro, en secreto. Tu estantería se abre a medianoche, y el resto del año es para leer.</p>
+      </div>
+      <form id="createForm" class="card" autocomplete="off">
+        <label for="ownerName" data-i18n="home.name">Tu nombre</label>
+        <input id="ownerName" maxlength="40" required>
         <fieldset>
-          <legend>¿Cuándo se abre?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="when" value="ny" checked><span><b>Año Nuevo</b><small id="optNy"></small></span></label>
-            <label class="opt"><input type="radio" name="when" value="year"><span><b>En un año</b><small id="optYear"></small></span></label>
-          </div>
+          <legend data-i18n="home.when">¿Cuándo la abres?</legend>
+          <label class="opt"><input type="radio" name="when" value="christmas"><span><b data-i18n="when.christmas">Nochebuena</b><small data-i18n="when.christmas.s">Medianoche del 24</small></span></label>
+          <label class="opt"><input type="radio" name="when" value="newyear" checked><span><b data-i18n="when.newyear">Fin de año</b><small data-i18n="when.newyear.s">Medianoche del 31</small></span></label>
+          <label class="opt"><input type="radio" name="when" value="kings"><span><b data-i18n="when.kings">Reyes Magos</b><small data-i18n="when.kings.s">Medianoche del 5, amanece el 6</small></span></label>
         </fieldset>
-        <div class="row">
-          <button id="createBtn" type="submit">Crear cápsula</button>
-          <button type="button" class="ghost" id="demoBtn">Ver un ejemplo</button>
+        <p id="createErr" class="err" role="alert" hidden></p>
+        <button class="btn" type="submit" data-i18n="home.create">Crear mi estantería</button>
+      </form>
+      <ol class="steps">
+        <li data-i18n="home.s1">Creas tu estantería y compartes el enlace.</li>
+        <li data-i18n="home.s2">Tu gente deja un libro en secreto: título, autor, idioma y por qué.</li>
+        <li data-i18n="home.s3">A medianoche se abre. Ves la estantería llena y eliges qué leer, con la pantalla apagada.</li>
+      </ol>
+      <section id="mine" hidden>
+        <h2 data-i18n="home.mine">Tus estanterías</h2>
+        <ul id="mineList" class="mine"></ul>
+      </section>
+    </section>
+
+    <!-- ESTANTERÍA -->
+    <section id="shelf" hidden>
+      <p id="loadErr" class="err" role="alert" hidden></p>
+
+      <div id="gift" class="gift-wrap" hidden>
+        <button id="giftBtn" class="gift" type="button">
+          <span class="gift-lid"></span><span class="gift-box"></span><span class="gift-rib"></span>
+          <span class="gift-label" data-i18n="open.btn">Abrir mi estantería</span>
+        </button>
+        <p class="lead" data-i18n="open.ready">Ya es la hora. Tu gente dejó libros para ti.</p>
+      </div>
+
+      <div id="shelfHead" hidden>
+        <p class="eyebrow" id="shelfEyebrow"></p>
+        <h1 id="shelfTitle"></h1>
+        <p class="lead" id="shelfLead"></p>
+        <div id="countdown" class="countdown" role="timer" hidden></div>
+      </div>
+
+      <form id="bookForm" class="card" hidden autocomplete="off">
+        <h2 id="bookH"></h2>
+        <label for="bName" data-i18n="f.name">Tu nombre</label>
+        <input id="bName" maxlength="40" required>
+        <label for="bTitle" data-i18n="f.title">Título del libro</label>
+        <input id="bTitle" maxlength="120" required>
+        <label for="bAuthor" data-i18n="f.author">Autor o autora</label>
+        <input id="bAuthor" maxlength="80" required>
+        <div class="two">
+          <div><label for="bLang" data-i18n="f.lang">Idioma</label><select id="bLang"></select></div>
+          <div><label for="bGenre" data-i18n="f.genre">Tipo de libro</label><select id="bGenre"></select></div>
         </div>
-        <p class="status" id="createStatus" role="status"></p>
+        <label for="bReason" data-i18n="f.reason">¿Por qué este libro? (opcional)</label>
+        <textarea id="bReason" maxlength="200" rows="3"></textarea>
+        <label class="check"><input id="bGift" type="checkbox"><span data-i18n="f.gift">Se lo voy a regalar yo, en persona</span></label>
+        <p id="bookErr" class="err" role="alert" hidden></p>
+        <button class="btn" type="submit" data-i18n="f.send">Dejar en la estantería</button>
+        <p id="thanks" class="ok" role="status" hidden></p>
       </form>
 
-      <form id="codeForm" class="row code-row" novalidate>
-        <label for="codeIn" class="sr">Código de cápsula</label>
-        <input id="codeIn" maxlength="6" placeholder="¿Tienes un código? Ej. K7P2QX" autocomplete="off" autocapitalize="characters">
-        <button type="submit" class="ghost">Entrar</button>
-      </form>
-      <p class="status" id="codeStatus" role="status"></p>
-
-      <div id="mineBox" class="mine" hidden>
-        <h2 class="h3">Tus cápsulas en este dispositivo</h2>
-        <div id="mineList" class="chips"></div>
+      <div id="shelfScene" class="scene" hidden>
+        <div id="shelfEl" class="shelf3d" aria-label="Estantería"></div>
       </div>
-    </div>
-    <div class="jarbox"><svg class="jar" id="heroJar" viewBox="0 0 400 460" role="img" aria-label="Frasco de cristal con un moño rojo, lleno de sobres de colores"></svg></div>
-  </div>
+      <p id="shelfNote" class="note" hidden></p>
 
-  <div class="wrap steps">
-    <div><b>1</b><h3>Crea y comparte</h3><p>Te damos un enlace único para mandar por WhatsApp o donde quieras.</p></div>
-    <div><b>2</b><h3>Tus amigos escriben</h3><p>Sin registro. Cada mensaje queda sellado y nadie lo ve, ni tú.</p></div>
-    <div><b>3</b><h3>Se abre en Año Nuevo</h3><p>A medianoche lees todo junto y te llevas tu resumen del año.</p></div>
-  </div>
-</section>
-
-<section id="capsule" class="cap" hidden>
-  <div class="wrap">
-    <div class="caphead">
-      <a class="back" href="/" id="backLink">← Inicio</a>
-      <span class="small" id="capCode"></span>
-    </div>
-
-    <div id="capState" class="state" hidden role="status"></div>
-
-    <div id="sealed" class="capgrid" hidden>
-      <div>
-        <svg class="jar" id="capJar" viewBox="0 0 400 460" role="img" aria-label="Frasco con los mensajes sellados"></svg>
-        <div class="senders" id="senders"></div>
+      <div id="openTools" class="tools" hidden>
+        <button id="pickBtn" class="btn" type="button" data-i18n="open.pick">Elígeme uno</button>
+        <button id="dlBtn" class="btn ghost" type="button" data-i18n="open.dl">Descargar mi lista</button>
+        <div id="chips" class="chips" role="group"></div>
+        <p class="phone" data-i18n="open.phone">Hoy toca dejar el teléfono. Elige un libro y apaga la pantalla.</p>
       </div>
-      <div>
-        <p class="small note" id="demoNote" hidden>Ejemplo con mensajes inventados.</p>
-        <h1 class="display h1s" id="capTitle"></h1>
-        <p class="lead" id="capSub"></p>
-        <div class="count" id="count"></div>
 
-        <div class="share" id="sharePanel" hidden>
-          <h2 class="h3">Comparte tu cápsula</h2>
-          <p>Mándales este enlace a tus amigos.</p>
-          <input id="shareUrl" readonly aria-label="Enlace de la cápsula">
-          <div class="row"><button type="button" id="shareBtn">Compartir enlace</button><span class="small" id="copied" role="status"></span></div>
-        </div>
 
-        <form id="msgForm" class="panel" novalidate>
-          <h2 class="h3">Deja tu mensaje sellado</h2>
-          <p class="qday" id="qday"></p>
-          <div class="chips" id="chips"></div>
-          <label for="msgName">Tu nombre</label>
-          <input id="msgName" maxlength="40" required autocomplete="given-name">
-          <label for="msgText">Tu mensaje <span class="small" id="charCount">0/600</span></label>
-          <textarea id="msgText" maxlength="600" required placeholder="Escribe algo que quieras que lea a medianoche…"></textarea>
-          <fieldset>
-            <legend>Color del sobre</legend>
-            <div class="colors" id="colors"></div>
-          </fieldset>
-          <div class="row"><button type="submit" id="sendBtn">Sellar mensaje</button></div>
-          <p class="status" id="sentMsg" role="status"></p>
-        </form>
-
-        <div class="test">
-          <p class="small">Mira cómo se verá la apertura, con mensajes de ejemplo.</p>
-          <button type="button" class="ghost" id="previewBtn">Ver la apertura</button>
-        </div>
+      <div id="ownerBox" class="card" hidden>
+        <h2 data-i18n="o.share">Comparte tu enlace</h2>
+        <div class="copyrow"><input id="shareUrl" readonly aria-label="Link"><button id="copyBtn" class="btn" type="button" data-i18n="o.copy">Copiar</button></div>
+        <p class="small" data-i18n="o.qr">Para regalar en persona: imprime este código y pégalo en una tarjeta.</p>
+        <div id="qr" class="qr"></div>
+        <p id="who" class="small"></p>
+        <button id="delBtn" class="link danger" type="button" data-i18n="o.del">Borrar esta estantería</button>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div id="opened" class="opened" hidden>
-      <p class="small note" id="openNote" hidden></p>
-      <div class="wrapped" id="wrapped"></div>
-      <p class="small hint">Toma una captura de esta tarjeta para compartirla en tus historias.</p>
-      <div class="msgs" id="msgs"></div>
-      <div class="row owner-row" id="ownerRow" hidden>
-        <button type="button" class="ghost danger" id="deleteBtn">Eliminar esta cápsula</button>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+  <footer class="foot">
+    <details>
+      <summary data-i18n="faq.q">¿Qué se guarda y quién ve qué?</summary>
+      <p data-i18n="faq.a">Solo texto, sin fotos ni cuentas. Hasta que se abre, ni siquiera tú ves los libros: solo cuántos hay y quién los dejó. La estantería se borra sola 90 días después de abrirse.</p>
+    </details>
+  </footer>
 
-<footer class="foot"><div class="wrap small">Hecho con cariño para estas fiestas. Los mensajes se guardan sellados en el servidor hasta la fecha de apertura.</div></footer>
-<script type="module" src="/js/app.js"></script>
+  <dialog id="dlg" aria-labelledby="dTitle">
+    <button id="dClose" class="x" type="button" aria-label="Cerrar">×</button>
+    <p class="eyebrow" id="dMeta"></p>
+    <h2 id="dTitle"></h2>
+    <p id="dAuthor" class="author"></p>
+    <p id="dReason" class="reason"></p>
+    <p id="dGift" class="giftnote"></p>
+    <p id="dPhone" class="phone" hidden></p>
+    <button id="dRemove" class="link danger" type="button" hidden></button>
+  </dialog>
 </body>
 </html>

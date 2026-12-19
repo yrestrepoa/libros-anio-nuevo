@@ -1,10 +1,12 @@
 {
-  "name": "capsula-anio-nuevo",
+  "name": "mi-estanteria",
   "version": "1.0.0",
-  "description": "Cápsula del tiempo navideña: tus amigos te dejan mensajes sellados que se abren en Año Nuevo.",
+  "description": "Tu pr\u00f3ximo a\u00f1o lleno de libros: tus amigos y familia te recomiendan lecturas en secreto y la estanter\u00eda se abre el 24, el 31 o en Reyes.",
   "type": "module",
   "main": "src/server.js",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
@@ -14,6 +16,7 @@
   "dependencies": {
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
-    "helmet": "^8.0.0"
+    "helmet": "^8.0.0",
+    "qrcode-generator": "^2.0.4"
   }
 }
