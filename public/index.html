@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cápsula de Año Nuevo</title>
+<meta name="description" content="Crea tu cápsula del tiempo navideña. Tus amigos te dejan mensajes sellados y se abren juntos a medianoche de Año Nuevo.">
+<meta property="og:title" content="Cápsula de Año Nuevo">
+<meta property="og:description" content="Déjame un mensaje sellado: lo leeré cuando empiece el año.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#123b2c">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none"></svg></div>
+
+<main>
+<section id="home" class="hero" hidden>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Navidad · Año Nuevo</p>
+      <h1 class="display">Tu 2026, contado por tus amigos</h1>
+      <p class="lead">Crea tu cápsula del tiempo y comparte el enlace. Tus amigos te dejan mensajes sellados que nadie puede leer hasta la medianoche del 31.</p>
+
+      <form id="createForm" class="panel" novalidate>
+        <h2 class="h3">Crear mi cápsula</h2>
+        <label for="ownerName">Tu nombre</label>
+        <input id="ownerName" maxlength="40" placeholder="Ej. Laura" required autocomplete="given-name">
+        <fieldset>
+          <legend>¿Cuándo se abre?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="when" value="ny" checked><span><b>Año Nuevo</b><small id="optNy"></small></span></label>
+            <label class="opt"><input type="radio" name="when" value="year"><span><b>En un año</b><small id="optYear"></small></span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <button id="createBtn" type="submit">Crear cápsula</button>
+          <button type="button" class="ghost" id="demoBtn">Ver un ejemplo</button>
+        </div>
+        <p class="status" id="createStatus" role="status"></p>
+      </form>
+
+      <form id="codeForm" class="row code-row" novalidate>
+        <label for="codeIn" class="sr">Código de cápsula</label>
+        <input id="codeIn" maxlength="6" placeholder="¿Tienes un código? Ej. K7P2QX" autocomplete="off" autocapitalize="characters">
+        <button type="submit" class="ghost">Entrar</button>
+      </form>
+      <p class="status" id="codeStatus" role="status"></p>
+
+      <div id="mineBox" class="mine" hidden>
+        <h2 class="h3">Tus cápsulas en este dispositivo</h2>
+        <div id="mineList" class="chips"></div>
+      </div>
+    </div>
+    <div class="jarbox"><svg class="jar" id="heroJar" viewBox="0 0 400 460" role="img" aria-label="Frasco de cristal con un moño rojo, lleno de sobres de colores"></svg></div>
+  </div>
+
+  <div class="wrap steps">
+    <div><b>1</b><h3>Crea y comparte</h3><p>Te damos un enlace único para mandar por WhatsApp o donde quieras.</p></div>
+    <div><b>2</b><h3>Tus amigos escriben</h3><p>Sin registro. Cada mensaje queda sellado y nadie lo ve, ni tú.</p></div>
+    <div><b>3</b><h3>Se abre en Año Nuevo</h3><p>A medianoche lees todo junto y te llevas tu resumen del año.</p></div>
+  </div>
+</section>
+
+<section id="capsule" class="cap" hidden>
+  <div class="wrap">
+    <div class="caphead">
+      <a class="back" href="/" id="backLink">← Inicio</a>
+      <span class="small" id="capCode"></span>
+    </div>
+
+    <div id="capState" class="state" hidden role="status"></div>
+
+    <div id="sealed" class="capgrid" hidden>
+      <div>
+        <svg class="jar" id="capJar" viewBox="0 0 400 460" role="img" aria-label="Frasco con los mensajes sellados"></svg>
+        <div class="senders" id="senders"></div>
+      </div>
+      <div>
+        <p class="small note" id="demoNote" hidden>Ejemplo con mensajes inventados.</p>
+        <h1 class="display h1s" id="capTitle"></h1>
+        <p class="lead" id="capSub"></p>
+        <div class="count" id="count"></div>
+
+        <div class="share" id="sharePanel" hidden>
+          <h2 class="h3">Comparte tu cápsula</h2>
+          <p>Mándales este enlace a tus amigos.</p>
+          <input id="shareUrl" readonly aria-label="Enlace de la cápsula">
+          <div class="row"><button type="button" id="shareBtn">Compartir enlace</button><span class="small" id="copied" role="status"></span></div>
+        </div>
+
+        <form id="msgForm" class="panel" novalidate>
+          <h2 class="h3">Deja tu mensaje sellado</h2>
+          <p class="qday" id="qday"></p>
+          <div class="chips" id="chips"></div>
+          <label for="msgName">Tu nombre</label>
+          <input id="msgName" maxlength="40" required autocomplete="given-name">
+          <label for="msgText">Tu mensaje <span class="small" id="charCount">0/600</span></label>
+          <textarea id="msgText" maxlength="600" required placeholder="Escribe algo que quieras que lea a medianoche…"></textarea>
+          <fieldset>
+            <legend>Color del sobre</legend>
+            <div class="colors" id="colors"></div>
+          </fieldset>
+          <div class="row"><button type="submit" id="sendBtn">Sellar mensaje</button></div>
+          <p class="status" id="sentMsg" role="status"></p>
+        </form>
+
+        <div class="test">
+          <p class="small">Mira cómo se verá la apertura, con mensajes de ejemplo.</p>
+          <button type="button" class="ghost" id="previewBtn">Ver la apertura</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="opened" class="opened" hidden>
+      <p class="small note" id="openNote" hidden></p>
+      <div class="wrapped" id="wrapped"></div>
+      <p class="small hint">Toma una captura de esta tarjeta para compartirla en tus historias.</p>
+      <div class="msgs" id="msgs"></div>
+      <div class="row owner-row" id="ownerRow" hidden>
+        <button type="button" class="ghost danger" id="deleteBtn">Eliminar esta cápsula</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap small">Hecho con cariño para estas fiestas. Los mensajes se guardan sellados en el servidor hasta la fecha de apertura.</div></footer>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

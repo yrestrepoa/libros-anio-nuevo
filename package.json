@@ -1,0 +1,19 @@
+{
+  "name": "capsula-anio-nuevo",
+  "version": "1.0.0",
+  "description": "Cápsula del tiempo navideña: tus amigos te dejan mensajes sellados que se abren en Año Nuevo.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}
