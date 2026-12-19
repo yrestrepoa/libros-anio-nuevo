@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cápsula 2026</title>
+<meta name="claude:search" content="Una cápsula del tiempo navideña de Año Nuevo: creas tu cápsula, compartes el enlace y tus amigos te dejan mensajes sellados que se abren a medianoche del 31 de diciembre. Con colores navideños, nieve y una guirnalda de luces, muestra un frasco de cristal con moño que se llena de sobres, una cuenta regresiva y, al abrirse, un resumen de tu año según tus amigos. Parecido a un buzón de deseos o a una app de mensajes para Año Nuevo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#123b2c;--deep:#0b2a1f;--lil:#f2d27a;--acc:#d7263d;--ink:#fffaf2;--mute:#d6e6dc;--card:#1a4d3a;--line:#2f6b52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Mountains of Christmas',Fredoka,cursive;line-height:1.05;margin:0 0 .4em;font-weight:700}
+h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0 0 .4em;line-height:1.2}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(30px,5vw,44px)}h3{font-size:19px}
+a{color:var(--lil)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{min-height:44px;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;font-weight:600;background:var(--acc);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
+input,textarea{width:100%;min-height:44px;background:var(--deep);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.small{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.lights{position:fixed;inset:0 0 auto 0;height:34px;z-index:5;pointer-events:none;background:linear-gradient(transparent 10px,transparent)}
+.lights svg{width:100%;height:34px;display:block}
+.lights circle{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff,transparent),radial-gradient(2.5px 2.5px at 200px 160px,#fff,transparent),radial-gradient(1.5px 1.5px at 280px 40px,#fff,transparent),radial-gradient(2px 2px at 60px 220px,#fff,transparent);background-size:320px 260px;opacity:.35;animation:fall 18s linear infinite}
+@keyframes fall{to{background-position:40px 260px}}
+section{position:relative;z-index:2}
+.hero{padding-top:56px!important}
+</style>
+<div class="snow" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none"></svg></div>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 10%,#1d5a42 0%,var(--bg) 55%,var(--deep) 100%);padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.lead{font-size:18px;color:var(--mute);max-width:34em}
+.panel{background:rgba(11,42,31,.65);border:1.5px solid var(--line);border-radius:22px;padding:22px;margin-top:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:block;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin:0;color:var(--ink)}
+.opt input{width:auto;min-height:0;margin-right:8px;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--lil);background:rgba(242,210,122,.12)}
+.jar{width:100%;max-width:460px;margin:0 auto;display:block}
+.status{font-size:13px;color:var(--mute);margin-top:10px}
+.burst circle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.jarbox{order:-1}.jar{max-width:300px}}
+</style>
+<section id="home" class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tu 2026, contado por tus amigos</h1>
+      <p class="lead">Crea tu cápsula del tiempo, comparte el enlace y deja que tus amigos te escriban. Todo queda sellado hasta la medianoche del 31.</p>
+      <form id="createForm" class="panel">
+        <h3>Crear mi cápsula</h3>
+        <label for="ownerName">Tu nombre</label>
+        <input id="ownerName" maxlength="40" placeholder="Ej. Laura" required autocomplete="given-name">
+        <label>¿Cuándo se abre?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="when" id="whenNY" value="ny" checked>Año Nuevo<br><span class="small">1 ene 2027, 00:00</span></label>
+          <label class="opt"><input type="radio" name="when" id="whenYear" value="year">En un año<br><span class="small">1 ene 2028, 00:00</span></label>
+        </div>
+        <div class="row" style="margin-top:18px">
+          <button id="createBtn" type="submit" disabled>Crear cápsula</button>
+          <button type="button" class="ghost" id="demoBtn">Ver un ejemplo</button>
+        </div>
+        <div class="status" id="dbStatus">Conectando…</div>
+      </form>
+      <form id="codeForm" class="row" style="margin-top:16px">
+        <input id="codeIn" maxlength="6" placeholder="¿Tienes un código? Ej. K7P2QX" style="flex:1 1 200px;text-transform:uppercase" autocomplete="off">
+        <button type="submit" class="ghost">Entrar</button>
+      </form>
+    </div>
+    <div class="jarbox"><svg class="jar" id="heroJar" viewBox="0 0 400 460" role="img" aria-label="Frasco de cristal lleno de sobres de colores"></svg></div>
+  </div>
+</section>
+
+<style>
+.cap{min-height:100vh;background:linear-gradient(180deg,var(--bg),var(--deep))}
+.caphead{padding:22px 0 8px}
+.caphead .row{justify-content:space-between}
+.back{background:none;color:var(--mute);padding:10px 0;font-weight:500}
+.capgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start;padding:10px 0 60px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.count div{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center}
+.count b{display:block;font:600 clamp(24px,4vw,34px)/1 Fredoka,sans-serif}
+.count span{font-size:13px;color:var(--mute)}
+.share{background:var(--lil);color:#123b2c;border-radius:20px;padding:18px 20px;margin:18px 0}
+.share h3{margin-bottom:6px}
+.share code{font:600 22px/1.2 Fredoka,sans-serif;letter-spacing:.06em}
+.share button{background:#123b2c;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--deep);color:var(--ink);border:1.5px solid var(--line);font-weight:500;padding:8px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--lil);color:#123b2c;border-color:var(--lil)}
+.qday{font-size:14px;color:var(--lil);margin:0 0 8px}
+.colors{display:flex;gap:10px}
+.sw{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:3px solid transparent}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.toast{color:#8fd19e;font-weight:700;margin-top:10px}
+.senders{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.senders span{background:var(--card);border-radius:999px;padding:4px 12px;font-size:14px}
+.test{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){.capgrid{grid-template-columns:1fr}}
+</style>
+<section id="cap" class="cap" hidden>
+  <div class="wrap">
+    <div class="caphead row">
+      <button class="back" id="backBtn" type="button">← Inicio</button>
+      <span class="small" id="capCode"></span>
+    </div>
+    <div id="capMissing" hidden><h2>No encontramos esa cápsula</h2><p class="lead">Revisa el código o crea una nueva.</p></div>
+    <div id="sealed" class="capgrid">
+      <div>
+        <svg class="jar" id="capJar" viewBox="0 0 400 460" role="img" aria-label="Frasco con los mensajes sellados"></svg>
+        <div class="senders" id="senders"></div>
+      </div>
+      <div>
+        <p class="small" id="demoNote" hidden>Ejemplo con mensajes inventados.</p>
+        <h2 id="capTitle">La cápsula de…</h2>
+        <p class="lead" id="capSub"></p>
+        <div class="count" id="count" aria-live="off"></div>
+        <div class="share" id="sharePanel" hidden>
+          <h3>Comparte tu cápsula</h3>
+          <p style="margin:0 0 10px">Envía el enlace a tus amigos. Tu código es <code id="shareCode"></code></p>
+          <div class="row"><button type="button" id="copyBtn">Copiar invitación</button><span id="copied" class="small" style="color:#123b2c"></span></div>
+        </div>
+        <form id="msgForm" class="panel" style="margin-top:6px">
+          <h3>Deja tu mensaje sellado</h3>
+          <p class="qday" id="qday"></p>
+          <div class="chips" id="chips"></div>
+          <label for="msgName">Tu nombre</label>
+          <input id="msgName" maxlength="40" required autocomplete="given-name">
+          <label for="msgText">Tu mensaje</label>
+          <textarea id="msgText" maxlength="600" required placeholder="Escribe algo que quieras que lea a medianoche…"></textarea>
+          <label>Color del sobre</label>
+          <div class="colors" id="colors"></div>
+          <div class="row" style="margin-top:18px"><button type="submit" id="sendBtn">Sellar mensaje</button></div>
+          <div class="toast" id="sentMsg" aria-live="polite"></div>
+        </form>
+        <div class="test">
+          <p class="small">Modo prueba: mira cómo se verá la apertura sin esperar al 31. Solo cambia lo que ves tú en esta pantalla.</p>
+          <button type="button" class="ghost" id="previewBtn">Ver la apertura ahora</button>
+        </div>
+      </div>
+    </div>
+
+<style>
+.opened{padding:10px 0 70px}
+.wrapped{background:radial-gradient(100% 120% at 10% 0%,#b51f33,#7d1424 60%,#3f0a13);border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;max-width:900px}
+.wrapped .big{font:600 clamp(48px,9vw,88px)/1 Fredoka,sans-serif;color:#f2d27a}
+.stats{display:grid;gap:12px}
+.stats div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 16px}
+.stats b{display:block;font:600 20px/1.2 Fredoka,sans-serif}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:30px}
+.msg{border-radius:20px;padding:20px;color:#1b2a22;opacity:0;transform:translateY(14px) scale(.97);animation:pop .6s ease forwards}
+.msg q{display:block;quotes:none;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .qq{font-size:13px;font-weight:600;opacity:.75;margin-bottom:8px}
+.msg .from{margin-top:12px;font-weight:600}
+@keyframes pop{to{opacity:1;transform:none}}
+@media(max-width:700px){.wrapped{grid-template-columns:1fr}}
+</style>
+    <div id="opened" class="opened" hidden>
+      <p class="small" id="demoNote2" hidden>Ejemplo con mensajes inventados.</p>
+      <p class="small" id="previewNote" hidden>Vista previa: así se verá tu cápsula al abrirse. <button type="button" class="ghost" id="closePreview" style="margin-left:8px">Volver a sellarla</button></p>
+      <div class="wrapped" id="wrapped"></div>
+      <p class="small" style="margin-top:10px">Toma una captura de esta tarjeta para compartirla en tus historias.</p>
+      <div class="msgs" id="msgs"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LINK='https://claude.ai/artifact/Pyt4mRcMsSm77NSTfV9xsu';
+const lsv=$('lights');const lc=['#d7263d','#f2d27a','#8fd19e','#fffaf2'];
+const drawLights=()=>{const w=lsv.clientWidth||800,n=Math.max(8,Math.round(w/48));let p='',b='';for(let i=0;i<=n;i++){const x=i*w/n;p+=(i?' Q'+(x-w/n/2).toFixed(0)+' 18 ':'M')+x.toFixed(0)+' 4';if(i<n){const bx=x+w/n/2;b+=`<rect x="${(bx-2).toFixed(0)}" y="9" width="4" height="4" fill="#0b2a1f"/><circle cx="${bx.toFixed(0)}" cy="17" r="5" fill="${lc[i%4]}" style="animation-delay:${(i%3)*.6}s"/>`}}lsv.innerHTML=`<path d="${p}" fill="none" stroke="#0b2a1f" stroke-width="2"/>${b}`};
+const lro=new ResizeObserver(drawLights);lro.observe(lsv);
+
+const COLORS=['#e8384f','#f2d27a','#fffaf2','#8fd19e','#f7b5c0'];
+const QS=[
+ {d:26,t:'Tu mejor momento conmigo este año'},
+ {d:27,t:'Algo que aprendiste en 2026'},
+ {d:28,t:'Una predicción para mí en 2027'},
+ {d:29,t:'La canción de nuestro año'},
+ {d:30,t:'Algo que nunca te dije'},
+ {d:31,t:'Mi deseo para ti en 2027'}
+];
+const STOP=new Set('para como pero este esta esto todo todos todas muchas mucho porque cuando donde sobre entre desde hasta tiene tienes tener eres siempre nunca algo más mas años año 2026 2027 quiero quieres hacer sido sigue sigas ahora cada otra otro aunque solo también tambien tanto estos estas nosotros contigo conmigo nuestro nuestra fueron fuiste puedes eres será sera mucha poco gracias'.split(' '));
+
+let db=null,dbReady=false,unsub=null,cur=null,msgs=[],preview=false,demo=false,tick=null,pickQ=null,pickC=COLORS[0];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function jar(svg,list){
+  const n=Math.min(list.length,42),env=[];
+  for(let i=0;i<n;i++){
+    const r=Math.floor(i/6),c=i%6,x=92+c*36+(r%2?18:0)-(c===5&&r%2?36:0),y=388-r*34,rot=((i*37)%22)-11;
+    const col=list[i].color||COLORS[i%5];
+    env.push(`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-17" y="-12" width="34" height="24" rx="3" fill="${esc(col)}"/><path d="M-17 -12 L0 2 L17 -12" fill="none" stroke="#123b2c" stroke-opacity=".35" stroke-width="1.5"/></g>`);
+  }
+  const dots=(cx,cy,col)=>Array.from({length:12},(_,k)=>{const a=k/12*Math.PI*2;return `<circle cx="${(cx+Math.cos(a)*26).toFixed(1)}" cy="${(cy+Math.sin(a)*26).toFixed(1)}" r="3" fill="${col}" style="animation-delay:${(k%4)*.4}s"/>`}).join('');
+  svg.innerHTML=`<g class="burst">${dots(58,70,'#fffaf2')}${dots(340,52,'#f2d27a')}${dots(320,150,'#fffaf2')}</g>
+  <rect x="150" y="70" width="100" height="34" rx="8" fill="#d7263d"/>
+  <rect x="140" y="98" width="120" height="16" rx="6" fill="#a51b2e"/>
+  <path d="M200 70 C170 40 150 50 160 68 C168 80 190 74 200 70 C210 74 232 80 240 68 C250 50 230 40 200 70Z" fill="#f2d27a"/><circle cx="200" cy="70" r="7" fill="#e0b84f"/>
+  <path d="M118 112 q-22 -16 -38 -4 q14 4 16 18 q10 -10 22 -14z M118 112 q-6 -26 -26 -30 q6 12 -2 24 q14 -2 28 6z" fill="#2f8a5b"/><circle cx="122" cy="110" r="5" fill="#d7263d"/><circle cx="130" cy="116" r="5" fill="#d7263d"/>
+  <path d="M120 120 Q70 140 70 200 L70 400 Q70 440 110 440 L290 440 Q330 440 330 400 L330 200 Q330 140 280 120 Z" fill="rgba(255,250,242,.08)" stroke="#d6e6dc" stroke-width="4"/>
+  ${env.join('')}
+  <path d="M96 170 Q92 260 98 360" stroke="#fff" stroke-opacity=".35" stroke-width="8" fill="none" stroke-linecap="round"/>
+  ${n?'':'<text x="200" y="300" text-anchor="middle" fill="#d6e6dc" font-size="18" font-family="Nunito">Todavía vacía</text>'}`;
+}
+jar($('heroJar'),Array.from({length:23},(_,i)=>({color:COLORS[(i*3)%5]})));
+
+const SAMPLE=[
+ ['Andrés','Tu mejor momento conmigo este año','El viaje a la costa cuando se nos pinchó la llanta y terminamos bailando en la estación de servicio. Nunca me había reído tanto.','#e8384f'],
+ ['Mamá','Mi deseo para ti en 2027','Que sigas siendo así de valiente. Estoy muy orgullosa de ti, hija.','#fffaf2'],
+ ['Caro','Una predicción para mí en 2027','Vas a lanzar tu proyecto y te va a ir increíble. Guarda este mensaje para cuando pase.','#f7b5c0'],
+ ['Julián','La canción de nuestro año','Esa que pusimos mil veces en el carro. Ya sabes cuál.','#8fd19e'],
+ ['Sofi','Algo que nunca te dije','Cuando me cambié de trabajo, tu mensaje de ese lunes me salvó la semana. Gracias de verdad.','#f2d27a'],
+ ['Tío Hernán','Mi deseo para ti en 2027','Salud, viajes y más asados en familia. Feliz año.','#f7b5c0']
+];
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='demo')return openCap('demo');
+  if(/^[A-Z0-9]{6}$/.test(h))return openCap(h);
+  showHome();
+}
+function showHome(){
+  stop();$('cap').hidden=true;$('home').hidden=false;window.scrollTo(0,0);
+}
+function stop(){if(unsub){try{unsub()}catch(e){}unsub=null}clearInterval(tick);cur=null;msgs=[];preview=false;}
+
+async function openCap(id){
+  stop();demo=id==='demo';
+  $('home').hidden=true;$('cap').hidden=false;window.scrollTo(0,0);
+  $('capMissing').hidden=true;$('sealed').hidden=false;$('opened').hidden=true;
+  $('capCode').textContent=demo?'':'Código '+id;
+  $('demoNote').hidden=$('demoNote2').hidden=!demo;
+  if(demo){
+    cur={id,owner:'Laura',openAt:nextNY()};
+    msgs=SAMPLE.map((s,i)=>({id:'s'+i,name:s[0],q:s[1],text:s[2],color:s[3],at:i}));
+    return render();
+  }
+  $('capTitle').textContent='Abriendo cápsula…';$('capSub').textContent='';
+  const d=await waitDb();
+  if(!d){$('capTitle').textContent='Necesitas iniciar sesión para ver esta cápsula';return}
+  try{
+    const s=await d.doc('capsules/'+id).get();
+    if(!s.exists){$('sealed').hidden=true;$('capMissing').hidden=false;return}
+    cur={id,...s.data()};
+    render();
+    unsub=d.collection('capsules/'+id+'/msgs').onSnapshot(q=>{
+      msgs=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.at||0)-(b.at||0));
+      render();
+    },()=>{$('capSub').textContent='No pudimos cargar los mensajes. Intenta recargar la página.'});
+  }catch(e){$('capTitle').textContent='No pudimos abrir la cápsula';}
+}
+
+function nextNY(){const n=new Date();return new Date(n.getFullYear()+1,0,1,0,0,0).getTime()}
+function isOpen(){return preview||Date.now()>=cur.openAt}
+
+function render(){
+  if(!cur)return;
+  if(isOpen())return renderOpened();
+  $('sealed').hidden=false;$('opened').hidden=true;
+  $('capTitle').textContent='La cápsula de '+cur.owner;
+  const od=new Date(cur.openAt);
+  $('capSub').textContent=`Se abre el ${od.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})} a medianoche. Lleva ${msgs.length} ${msgs.length===1?'mensaje sellado':'mensajes sellados'}.`;
+  jar($('capJar'),msgs);
+  const names=[...new Set(msgs.map(m=>m.name))];
+  $('senders').innerHTML=names.length?names.map(n=>`<span>${esc(n)}</span>`).join(''):'<span class="small" style="background:none">Sé el primero en escribir.</span>';
+  const mine=(store.get('mine')||[]).includes(cur.id);
+  $('sharePanel').hidden=!(mine||demo);
+  $('shareCode').textContent=demo?'DEMO':cur.id;
+  startTick();
+}
+function startTick(){
+  clearInterval(tick);
+  const draw=()=>{
+    let s=Math.max(0,Math.floor((cur.openAt-Date.now())/1000));
+    if(s===0&&!preview){clearInterval(tick);return render()}
+    const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+    $('count').innerHTML=['días','horas','min','seg'].map((l,i)=>`<div><b>${String(v[i]).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+  };
+  draw();tick=setInterval(draw,1000);
+}
+
+function topWord(){
+  const c={};
+  msgs.forEach(m=>(m.text||'').toLowerCase().normalize('NFC').match(/\p{L}{4,}/gu)?.forEach(w=>{if(!STOP.has(w))c[w]=(c[w]||0)+1}));
+  const w=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+  return w?w[0]:'—';
+}
+function renderOpened(){
+  clearInterval(tick);
+  $('sealed').hidden=true;$('opened').hidden=false;
+  $('previewNote').hidden=!preview||Date.now()>=cur.openAt;
+  const names=[...new Set(msgs.map(m=>m.name))];
+  $('wrapped').innerHTML=`<div><p class="small" style="margin:0 0 6px">La cápsula de ${esc(cur.owner)}</p><h2>Tu 2026 según tus amigos</h2><div class="big">${msgs.length}</div><p style="margin:4px 0 0">${msgs.length===1?'mensaje':'mensajes'} de ${names.length} ${names.length===1?'persona':'personas'}</p></div>
+  <div class="stats"><div><span class="small">La palabra de tu año</span><b>${esc(topWord())}</b></div><div><span class="small">Primero en escribirte</span><b>${esc(msgs[0]?.name||'—')}</b></div><div><span class="small">Se abrió</span><b>${new Date(cur.openAt).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})}</b></div></div>`;
+  $('msgs').innerHTML=msgs.length?msgs.map((m,i)=>`<article class="msg" style="background:${esc(COLORS.includes(m.color)?m.color:COLORS[i%5])};animation-delay:${Math.min(i,20)*.12}s">${m.q?`<div class="qq">${esc(m.q)}</div>`:''}<q>${esc(m.text)}</q><div class="from">— ${esc(m.name)}</div></article>`).join(''):'<p class="lead">Nadie dejó mensajes esta vez.</p>';
+}
+
+function qToday(){const n=new Date();return n.getMonth()===11?QS.find(q=>q.d===n.getDate()):null}
+function buildForm(){
+  const t=qToday();
+  $('qday').textContent=t?'Pregunta del día: '+t.t:'Elige una pregunta o escribe libre';
+  pickQ=t?t.t:null;
+  $('chips').innerHTML=QS.map(q=>`<button type="button" class="chip" data-q="${esc(q.t)}" aria-pressed="${q.t===pickQ}">${esc(q.t)}</button>`).join('');
+  $('colors').innerHTML=COLORS.map(c=>`<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="Sobre color ${c}" aria-pressed="${c===pickC}"></button>`).join('');
+  const me=store.get('me');if(me&&!$('msgName').value)$('msgName').value=me;
+}
+buildForm();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pickQ=b.getAttribute('aria-pressed')==='true'?null:b.dataset.q;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.q===pickQ))});
+$('colors').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;pickC=b.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===pickC))});
+
+const rid=n=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(n));r.forEach(v=>s+=a[v%a.length]);return s};
+
+$('msgForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('msgName').value.trim(),text=$('msgText').value.trim();
+  if(!name||!text)return;
+  store.set('me',name);
+  const m={name,text,q:pickQ||'',color:pickC,at:Date.now()};
+  $('sendBtn').disabled=true;
+  try{
+    if(demo){msgs=[...msgs,{id:'l'+Date.now(),...m}];render()}
+    else{const d=await waitDb();if(!d)throw 0;await d.doc(`capsules/${cur.id}/msgs/${rid(12)}`).set(m)}
+    $('msgText').value='';
+    $('sentMsg').textContent=`Listo, tu mensaje quedó sellado hasta medianoche.`;
+  }catch(err){$('sentMsg').textContent='No se pudo guardar. Revisa tu conexión e intenta otra vez.'}
+  $('sendBtn').disabled=false;
+});
+
+$('createForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const owner=$('ownerName').value.trim();if(!owner||!db)return;
+  const yr=new Date().getFullYear();
+  const openAt=$('whenYear').checked?new Date(yr+2,0,1).getTime():new Date(yr+1,0,1).getTime();
+  $('createBtn').disabled=true;
+  try{
+    let id;for(let i=0;i<5;i++){id=rid(6);const s=await db.doc('capsules/'+id).get();if(!s.exists)break}
+    await db.doc('capsules/'+id).set({owner,openAt,created:Date.now()});
+    store.set('mine',[...(store.get('mine')||[]),id]);store.set('me',owner);
+    $('ownerName').value='';
+    location.hash=id;
+  }catch(err){$('dbStatus').textContent='No se pudo crear la cápsula. Intenta otra vez.'}
+  $('createBtn').disabled=false;
+});
+
+$('copyBtn').addEventListener('click',async()=>{
+  const code=demo?'DEMO':cur.id;
+  const url=LINK?LINK+'#'+code:'';
+  const txt=`Estoy armando mi cápsula del tiempo de 2026. Déjame un mensaje antes de medianoche del 31 y lo leo cuando empiece el año: ${url||'(código '+code+')'}`;
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copiado'}catch(e){$('copied').textContent=txt}
+});
+$('codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('codeIn').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))location.hash=c});
+$('demoBtn').addEventListener('click',()=>{location.hash='demo'});
+$('backBtn').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);showHome()});
+$('previewBtn').addEventListener('click',()=>{preview=true;render();window.scrollTo(0,0)});
+$('closePreview').addEventListener('click',()=>{preview=false;render()});
+addEventListener('hashchange',route);
+
+let dbWait;
+function waitDb(){return dbWait}
+dbWait=new Promise(res=>{
+  const t=setTimeout(()=>{if(!dbReady){$('dbStatus').textContent='No pudimos conectar. Puedes ver el ejemplo mientras tanto.';res(null)}},15000);
+  (async()=>{
+    try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
+    clearTimeout(t);dbReady=true;
+    if(db){$('createBtn').disabled=false;$('dbStatus').textContent='Gratis. Sin registro para tus amigos.'}
+    else $('dbStatus').textContent='Para crear una cápsula necesitas iniciar sesión. Mira el ejemplo mientras tanto.';
+    res(db);
+  })();
+});
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
