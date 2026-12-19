@@ -147,7 +147,7 @@ function showSealed() {
   lastWidth = $('shelfEl').clientWidth; buildShelf(sealed, () => {});
   $('shelfNote').hidden = !state.count;
   $('shelfNote').textContent = state.count ? t('ctx.who', { n: state.count, names: state.contributors.join(', ') }) : '';
-  $('bookForm').hidden = owner; $('badgeBox').hidden = true;
+  $('bookForm').hidden = owner; $('badgeBox').hidden = true; $('badgeOffer').hidden = true;
   $('ownerBox').hidden = !owner;
   if (owner) {
     const url = location.origin + '/e/' + state.code;
@@ -243,6 +243,7 @@ async function showBadge(info) {
 }
 const badgeBlob = () => new Promise((r) => $('badgeCv').toBlob(r, 'image/png'));
 function saveBlob(blob, name) { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+$('badgeOffer').addEventListener('click', () => { $('badgeOffer').hidden = true; showBadge(state.pending); });
 $('dlBadge').addEventListener('click', async () => saveBlob(await badgeBlob(), 'libro-nuevo.png'));
 $('waBtn').addEventListener('click', async () => {
   const b = state.badge; if (!b) return;
@@ -309,7 +310,8 @@ $('bookForm').addEventListener('submit', async (ev) => {
     for (const id of ['bTitle', 'bAuthor', 'bReason']) $(id).value = ''; $('bGift').checked = false;
     $('thanks').textContent = t('thanks', { owner: state.owner }); $('thanks').hidden = false;
     const j = await api('/shelves/' + state.code); state.count = j.count; state.contributors = j.contributors;
-    showBadge({ from: name, owner: state.owner, openAt: state.openAt, url: location.origin + '/e/' + state.code });
+    state.pending = { from: name, owner: state.owner, openAt: state.openAt, url: location.origin + '/e/' + state.code };
+    $('badgeBox').hidden = true; $('badgeOffer').hidden = false;
     lastWidth = $('shelfEl').clientWidth; buildShelf(Array.from({ length: j.count }, (_, i) => ({ id: i, title: '', author: '', sealed: true })), () => {});
     $('shelfNote').hidden = false; $('shelfNote').textContent = t('ctx.who', { n: j.count, names: j.contributors.join(', ') });
   } catch (e) { show($('bookErr'), errMsg(e)); }
